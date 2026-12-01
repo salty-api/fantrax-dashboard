@@ -249,6 +249,7 @@ def main():
     standings = list(csv.DictReader(open(D / "standings.csv")))
     matchups = list(csv.DictReader(open(D / "matchups.csv")))
     cur = json.load(open(ROOT / "leagues.json"))["current"]
+    cur_season = cur  # `cur` is reused as a streak counter further down
     check_history(standings, matchups, cur)
     own = load_owners(standings)
 
@@ -387,9 +388,9 @@ def main():
                         "seasPF": seas_pf, "seasRec": seas_rec, "streaks": streaks}}
     data["pj"] = pj
     # unplayed regular-season matchups (current season) for strength-of-schedule
-    data["sched"] = [[int(m["period"]), own[(cur, m["away"])], own[(cur, m["home"])]] for m in matchups
-                     if m["season"] == cur and m["phase"] == "regular" and (f(m["away_pts"]) or 0) + (f(m["home_pts"]) or 0) == 0
-                     and (cur, m["away"]) in own and (cur, m["home"]) in own]
+    data["sched"] = [[int(m["period"]), own[(cur_season, m["away"])], own[(cur_season, m["home"])]] for m in matchups
+                     if m["season"] == cur_season and m["phase"] == "regular" and (f(m["away_pts"]) or 0) + (f(m["home_pts"]) or 0) == 0
+                     and (cur_season, m["away"]) in own and (cur_season, m["home"]) in own]
     data.update(tracker_and_recap(standings, own, seasons))
     data["gen"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     html = (ROOT / "scripts" / "template.html").read_text().replace("__DATA__", json.dumps(data, separators=(",", ":")))

@@ -556,7 +556,8 @@ function viewRecap(season, wkArg) {
   const lucky = x => !live && !isPO && x.win && nT > 2 && x.beat / (nT - 1) <= 1 / 3, unlucky = x => !live && !isPO && x.oppts > x.pts && nT > 2 && x.beat / (nT - 1) >= 2 / 3;
   const scOf = {}; sc.forEach(x => scOf[x.o] = x);
   const week = D.pw.filter(x => x[0] === season && x[1] === wk).sort((a, b) => b[4] - a[4]);
-  const top = week.slice(0, 10);
+  const wembyId = Object.keys(D.players).find(k => /wembanyama/i.test(D.players[k][0]));
+  const top = week.filter(x => x[3] !== wembyId).slice(0, 10);  // Wemby is never Player of the Week; see 'Better than Wemby'
   const wkMax = Math.max(1, ...week.map(x => x[4]));  // one scale for both player tables
   const best = {}; week.forEach(x => { if (!best[x[2]] || x[4] > best[x[2]][4]) best[x[2]] = x; });
   const hiTeam = sc.slice().sort((a, b) => b.pts - a.pts)[0];
@@ -631,10 +632,11 @@ function viewRecap(season, wkArg) {
   const hasGp = Object.values(sum).some(x => x.gp > 0), ppg = x => x.gp ? x.pts / x.gp : 0;
   const minGp = 3, leaders = Object.values(sum).filter(x => !hasGp || x.gp >= minGp).sort(hasGp ? (a, b) => ppg(b) - ppg(a) : (a, b) => b.pts - a.pts).slice(0, 10);
   // Better than Wemby: latest game night's scores that beat Wemby's most recent game; show the 5 drafted latest
-  const gl = D.gl.filter(x => x[0] === season), wembyId = Object.keys(D.players).find(k => /wembanyama/i.test(D.players[k][0]));
+  const gl = D.gl.filter(x => x[0] === season);
   const wGames = gl.filter(x => x[3] === wembyId).sort((a, b) => a[2] < b[2] ? 1 : -1), wLast = wGames[0];
   const nightD = gl.reduce((m, x) => x[2] > m ? x[2] : m, ''), glPer = gl.length ? gl.find(x => x[2] === nightD)[1] : 0;
   const draftOf = pid => { const p = (D.picks[pid] || []).find(x => x[0] === season); return p ? {rd: p[2], pk: p[3], o: p[1]} : null; };
+  const nextBest = wLast && glPer === wk ? gl.filter(x => x[2] === nightD && x[3] !== wembyId).sort((a, b) => b[4] - a[4])[0] : null;
   const beat = wLast && glPer === wk ? gl.filter(x => x[2] === nightD && x[4] > wLast[4] && x[3] !== wembyId).map(x => ({pid: x[3], pts: x[4], dr: draftOf(x[3])}))
     .sort((a, b) => (b.dr ? b.dr.pk : 1e9) - (a.dr ? a.dr.pk : 1e9) || b.pts - a.pts) : null;
   const fmtD = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'});
@@ -657,6 +659,38 @@ function viewRecap(season, wkArg) {
     }
     if (pwr.length && !isPO) L.push(`Power rankings top 3: ${pwr.slice(0, 3).map(x => x.o).join(', ')}.`);
     blurb = L.join('\n');
+  }
+
+  // playoff odds: Monte Carlo of the remaining schedule (model from jmml.whohashim.com: team mean shrunk toward league mean, shared SD, ranked by wins then PF)
+  let oddsHtml = '';
+  if (showSos && curRows.length > 1) {
+    const OD_SEEDS = 8, SIMS = 10000, K = 4, owners = curRows.map(r => r.o), nO = owners.length;
+    const allSc = [], mine = {};
+    owners.forEach(o => { mine[o] = []; for (let k = 1; k <= done; k++) if (ptsBy[o] && ptsBy[o][k] != null) { mine[o].push(ptsBy[o][k]); allSc.push(ptsBy[o][k]); } });
+    const lg = allSc.reduce((a, b) => a + b, 0) / allSc.length, avgOf = a => a.reduce((x, y) => x + y, 0) / a.length;
+    const mu = {}; owners.forEach(o => mu[o] = (mine[o].reduce((a, b) => a + b, 0) + K * lg) / (mine[o].length + K));
+    let ss = 0; owners.forEach(o => { const m = avgOf(mine[o]); mine[o].forEach(x => ss += (x - m) ** 2); });
+    const sd = Math.sqrt(ss / Math.max(1, allSc.length - nO));
+    const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const base = {}; curRows.forEach(r => base[r.o] = {w: r.w + r.t / 2, pf: r.pf});
+    const posC = {}; owners.forEach(o => posC[o] = new Array(nO).fill(0));
+    for (let n = 0; n < SIMS; n++) {
+      const c = {}; owners.forEach(o => c[o] = {w: base[o].w, pf: base[o].pf});
+      for (const g of sched) {
+        if (!c[g[1]] || !c[g[2]]) continue;
+        const a = mu[g[1]] + sd * randn(), b = mu[g[2]] + sd * randn();
+        c[g[1]].pf += a; c[g[2]].pf += b; (a > b ? c[g[1]] : c[g[2]]).w++;
+      }
+      owners.slice().sort((x, y) => c[y].w - c[x].w || c[y].pf - c[x].pf).forEach((o, i) => posC[o][i]++);
+    }
+    const ev = o => posC[o].reduce((a, c, i) => a + c * (i + 1), 0) / SIMS, ordr = owners.slice().sort((a, b) => ev(a) - ev(b));
+    const cell = (cnt, i) => { const p = cnt / SIMS * 100; return `<td class="num" style="${p >= .5 ? `background:rgba(74,222,128,${Math.min(.75, p / 40).toFixed(2)});` : 'color:#64748b;'}${i === OD_SEEDS - 1 ? 'border-right:2px solid #475569;' : ''}">${p < .5 ? (cnt ? '<1' : '–') : Math.round(p)}</td>`; };
+    const poLbl = p => p > 99 ? '>99%' : p < 1 ? (p > 0 ? '<1%' : 'Out') : Math.round(p) + '%';
+    oddsHtml = `<div class="section"><div class="section-title">Playoff odds: chance of finishing in each seed</div>
+    <div class="mute" style="font-size:12px;margin:-6px 0 10px">${SIMS.toLocaleString()} simulated seasons after ${wkLabel(season, done)} · top ${OD_SEEDS} by wins, then points for, make the playoffs</div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Owner</th>${owners.map((_, i) => `<th class="num"${i === OD_SEEDS - 1 ? ' style="border-right:2px solid #475569"' : ''}>${i + 1}</th>`).join('')}<th class="num">Playoffs</th></tr></thead><tbody>` +
+      ordr.map(o => `<tr><td>${ownerLink(o)}</td>${posC[o].map(cell).join('')}<td class="num"><b>${poLbl(posC[o].slice(0, OD_SEEDS).reduce((a, b) => a + b, 0) / SIMS * 100)}</b></td></tr>`).join('') +
+    `</tbody></table></div><div class="note">Each remaining game draws both scores around the team's season average (pulled toward the league average early in the year; weekly SD ${f0(sd)}). A simple model, not a forecast.</div></div>`;
   }
   const pi = wks.indexOf(wk), nav = i => wks[i] != null ? `location.hash='recap/${season}/${wks[i]}'` : '';
   return `<h1>Weekly Recap</h1><div class="subtitle">${season} · ${wkLabel(season, wk)} · points from each team's counted lineup${season === pwSeasons[pwSeasons.length - 1] && D.gen ? ` · scores updated ${new Date(D.gen).toLocaleString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'})}` : ''}</div>
@@ -694,12 +728,12 @@ function viewRecap(season, wkArg) {
     {h: 'Owner', k: x => ownerLink(x[2]), v: x => x[2]},
     {h: 'FPts', k: x => dbar(x[4], wkMax), v: x => x[4], num: 1},
   ], top) + `</div>
-  ${beat ? `<div class="section"><div class="section-title">Better than Wemby</div><div class="mute" style="font-size:12px;margin:-6px 0 10px">${beat.length} player${beat.length === 1 ? '' : 's'} scored more on ${fmtD(nightD)} than Victor Wembanyama's last game (${f1(wLast[4])} FPts, ${fmtD(wLast[2])}). Showing the ${Math.min(5, beat.length)} drafted latest.</div>` + (beat.length ? T([
+  ${beat ? `<div class="section"><div class="section-title">Better than Wemby</div>${beat.length ? `<div class="mute" style="font-size:12px;margin:-6px 0 10px">${beat.length} player${beat.length === 1 ? '' : 's'} scored more on ${fmtD(nightD)} than Victor Wembanyama's last game (${f1(wLast[4])} FPts, ${fmtD(wLast[2])}). Showing the ${Math.min(5, beat.length)} drafted latest.</div>` : ''}` + (beat.length ? T([
     {h: 'Player', k: x => plink(x.pid) + ` <span class="mute">${ppos(x.pid)}</span>`, v: x => pname(x.pid)},
     {h: 'FPts', k: x => f1(x.pts), v: x => x.pts, num: 1},
     {h: 'vs Wemby', k: x => `<span class="up">+${f1(x.pts - wLast[4])}</span>`, v: x => x.pts - wLast[4], num: 1},
     {h: 'Drafted', k: x => x.dr ? `Rd ${x.dr.rd}, pick ${x.dr.pk}${x.dr.rd >= 11 ? ' <span class="late" title="Drafted in round 11 or later">late pick</span>' : ''} <span class="mute">${x.dr.o}</span>` : '<span class="late">undrafted</span>', v: x => x.dr ? x.dr.pk : 1e9, num: 1},
-  ], beat.slice(0, 5)) : '<div class="mute" style="padding:14px 4px">Nobody beat him yet.</div>') + `</div>` : ''}
+  ], beat.slice(0, 5)) : `<div style="text-align:center;padding:18px 8px"><div style="font-size:34px;font-weight:900;line-height:1.1">NOBODY OUTSCORED WEMBY</div>${nextBest ? `<div style="margin-top:10px;font-size:15px"><b>${pname(nextBest[3])}</b> was the next highest scorer with ${f1(nextBest[4])} FPts <span class="mute">(Wemby's last game: ${f1(wLast[4])}, ${fmtD(wLast[2])})</span></div>` : ''}</div>`) + `</div>` : ''}
   <div class="section"><div class="section-title">Best player on each team</div>` +
   T([
     {h: 'Owner', k: x => ownerLink(x[2]), v: x => x[2]},
@@ -732,7 +766,7 @@ function viewRecap(season, wkArg) {
     {h: 'All-play', k: r => f0(r.aw) + '-' + f0(r.ag - r.aw) + ' (' + (r.ap * 100).toFixed(0) + '%)', v: r => r.ap, num: 1},
     {h: 'Luck (wins)', k: r => `<span class="${r.d > 0.005 ? 'pos' : r.d < -0.005 ? 'neg' : 'mute'}">${r.w - r.ew > 0 ? '+' : ''}${(r.w - r.ew).toFixed(1)}</span>`, v: r => r.w - r.ew, num: 1},
     {h: 'Seed: actual → all-play', k: r => r.sa == null ? '-' : `${r.sa} → <span class="${N && r.sp <= N && r.sa > N ? 'pos' : N && r.sp > N && r.sa <= N ? 'neg' : ''}">${r.sp}</span>`, v: r => r.sp - (r.sa || r.sp), num: 1},
-  ], luck) + `<div class="note">All-play = each team's record if it had played every other team each week (${D.owners.length - 1} games a week instead of 1). Luck = actual wins minus all-play expected wins (positive = lucky). Seed column re-ranks teams by all-play wins: green = would get in, red = would miss. Playoffs excluded.</div></div>`;
+  ], luck) + `<div class="note">All-play = each team's record if it had played every other team each week (${D.owners.length - 1} games a week instead of 1). Luck = actual wins minus all-play expected wins (positive = lucky). Seed column re-ranks teams by all-play wins: green = would get in, red = would miss. Playoffs excluded.</div></div>${oddsHtml}`;
 }
 function copyBlurb(btn) {
   const el = document.getElementById('blurb'), txt = el.innerText, done = ok => { btn.textContent = ok ? 'Copied!' : 'Select and copy'; setTimeout(() => btn.textContent = 'Copy for group chat', 2500); };
