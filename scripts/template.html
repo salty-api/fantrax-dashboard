@@ -358,8 +358,27 @@ function viewSeasons(sel) {
     po.filter(g => g.p === rd).map(g => `<tr><td>${ownerLink(g.a)}</td><td class="num ${g.ap > g.hp ? 'pos' : 'mute'}">${f1(g.ap)}</td><td class="mute" style="text-align:center">vs</td><td>${ownerLink(g.h)}</td><td class="num ${g.hp > g.ap ? 'pos' : 'mute'}">${f1(g.hp)}</td></tr>`).join('') + '</table>').join('') : '<div class="mute">No playoff data.</div>') +
   `</div></div>
   <div class="section"><div class="section-title">Points for by owner</div><div class="chart-box"><canvas id="c_pf"></canvas></div></div>` +
+  (sel === D.statsSeason && D.rookies && D.rookies.length ? rookiesSection(sel) : '') +
   (D.draft && D.draft[sel] ? `<div class="section"><div class="section-title">${sel} draft board</div>
   <div class="controls" id="dbctl"></div><div id="dboard"></div></div>` : '');
+}
+/* ---------- Top rookies (Seasons tab, live season) ---------- */
+function rookiesSection(sel) {
+  const MIN_GP = 10, rk = D.rookies.map(r => ({n: r[0], tm: r[1], pos: r[2], o: r[3], g: r[4], pts: r[5], ppg: r[6]}));
+  const top = arr => arr.slice(0, 10).map((x, i) => ({...x, i: i + 1}));
+  const byTot = top(rk.slice().sort((a, b) => b.pts - a.pts)), byPpg = top(rk.filter(x => x.g >= MIN_GP).sort((a, b) => b.ppg - a.ppg));
+  const cols = [
+    {h: '#', k: x => x.i, v: x => x.i, num: 1},
+    {h: 'Player', k: x => `${x.n} <span class="mute">${x.tm} ${x.pos}</span>`, v: x => x.n},
+    {h: 'Owner', k: x => x.o ? ownerLink(x.o) : '<span class="mute">Free agent</span>', v: x => x.o},
+    {h: 'FPts', k: x => f0(x.pts), v: x => x.pts, num: 1},
+    {h: 'FP/G', k: x => f1(x.ppg), v: x => x.ppg, num: 1},
+    {h: 'GP', k: x => x.g, v: x => x.g, num: 1},
+  ];
+  return `<div class="section"><div class="section-title">${sel} top rookies</div>
+  <div class="mute" style="font-size:12px;margin:-6px 0 10px">Rookies by Fantrax's rookie filter, including free agents · season to date</div>
+  <div class="two"><div><div class="mute" style="font-size:11px;margin:8px 0 4px">By total points</div>` + T(cols, byTot) + `</div>
+  <div><div class="mute" style="font-size:11px;margin:8px 0 4px">By points per game (min ${MIN_GP} GP)</div>` + T(cols, byPpg) + `</div></div></div>`;
 }
 /* ---------- Draft board ---------- */
 window._dm = window._dm || 'ppg';

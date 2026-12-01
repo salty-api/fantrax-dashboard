@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_history import ROOT, read_rows
 from fantrax_stats import fetch_all
+from fetch_history import call
 
 
 def num(x):
@@ -35,6 +36,20 @@ def main():
                     "avg": a}
     out = {k: v for k, v in out.items() if k == "_season" or v["g"]}
     json.dump(out, open(ROOT / "data" / "player_stats.json", "w"), separators=(",", ":"))
+    # rookies (Fantrax misc filter "2") for the Seasons tab "Top rookies" section; only meaningful for the live season
+    rk, page = {}, 1
+    while season == lg["current"]:
+        d = call(cfg[season], "getPlayerStats", {"miscDisplayType": "2", "statusOrTeamFilter": "ALL", "timeframeTypeCode": "YEAR_TO_DATE",
+                                                 "maxResultsPerPage": "500", "pageNumber": str(page)}, auth=False)
+        for r in d["statsTable"]:
+            sc = r["scorer"]
+            if sc["scorerId"] in out:
+                rk[sc["scorerId"]] = {"name": sc["name"], "tm": sc.get("teamShortName"), "pos": sc.get("posShortNames")}
+        if page >= d["paginatedResultSet"]["totalNumPages"]:
+            break
+        page += 1
+    json.dump({"_season": season, "players": rk}, open(ROOT / "data" / "rookies.json", "w"), separators=(",", ":"))
+    print(len(rk), "rookies", file=sys.stderr)
     print(len(out) - 1, "players", season, file=sys.stderr)
 
 

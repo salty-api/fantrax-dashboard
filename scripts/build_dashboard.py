@@ -391,6 +391,14 @@ def main():
     data["sched"] = [[int(m["period"]), own[(cur_season, m["away"])], own[(cur_season, m["home"])]] for m in matchups
                      if m["season"] == cur_season and m["phase"] == "regular" and (f(m["away_pts"]) or 0) + (f(m["home_pts"]) or 0) == 0
                      and (cur_season, m["away"]) in own and (cur_season, m["home"]) in own]
+    # Top rookies (live season): season stats + current owner from the latest roster, for the Seasons tab
+    data["rookies"] = []
+    if (D / "rookies.json").exists() and (D / "player_stats.json").exists():
+        rkj, pst = json.load(open(D / "rookies.json")), json.load(open(D / "player_stats.json"))
+        if rkj.get("_season") == cur_season:
+            holder = {p["player_id"]: o for o, v in current_rosters(cur_season, lambda pid: ["", ""]).items() for p in v}
+            data["rookies"] = [[v["name"], v["tm"], v["pos"], holder.get(pid, ""), pst[pid]["g"], pst[pid]["fpts"], pst[pid]["fpg"]]
+                               for pid, v in rkj["players"].items() if pid in pst and pst[pid]["g"]]
     data.update(tracker_and_recap(standings, own, seasons))
     data["gen"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     html = (ROOT / "scripts" / "template.html").read_text().replace("__DATA__", json.dumps(data, separators=(",", ":")))
