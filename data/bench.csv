@@ -567,8 +567,8 @@ season,period,team_id,player_id,fpts,status
 2026-27,6,zdbv2x8ymsc25eb8,031mb,4.5,Act
 2026-27,6,e7ctu5b1msc25eb8,05uib,0.0,Act
 2026-27,6,zbsh2iq2msc25eb8,076vc,0.0,Act
-2026-27,6,zbsh2iq2msc25eb8,05qug,0.0,Act
 2026-27,6,wazrfqctmsc25eb8,0621c,0.0,Act
+2026-27,6,zbsh2iq2msc25eb8,05qug,0.0,Act
 2026-27,6,zbsh2iq2msc25eb8,06210,0.0,Act
 2026-27,6,oca9h5l7msc25eb8,05uid,0.0,Act
 2026-27,6,7j0egupgmsc25eb8,05qtv,0.0,Act
@@ -599,8 +599,8 @@ season,period,team_id,player_id,fpts,status
 2026-27,6,64eyswtomsc25eb8,0623a,0.0,Act
 2026-27,6,u3bnomv3msc25eb8,06cei,0.0,Act
 2026-27,6,oca9h5l7msc25eb8,03lg1,0.0,Act
-2026-27,7,oca9h5l7msc25eb8,05uiq,32.75,Act
-2026-27,7,oca9h5l7msc25eb8,03e6n,0.75,Act
+2026-27,7,oca9h5l7msc25eb8,05uiq,37.0,Act
+2026-27,7,oca9h5l7msc25eb8,03e6n,3.5,Act
 2026-27,7,dee3tx9omsc25eb8,04kj6,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,06cch,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,06mjw,0.0,Act
@@ -608,8 +608,8 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,64eyswtomsc25eb8,01eo6,0.0,Act
 2026-27,7,yr8isikimsc25eb8,03e75,0.0,Act
 2026-27,7,oca9h5l7msc25eb8,05uus,0.0,Act
-2026-27,7,64eyswtomsc25eb8,06v5l,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,05uib,0.0,Act
+2026-27,7,64eyswtomsc25eb8,06v5l,0.0,Act
 2026-27,7,7j0egupgmsc25eb8,051ot,0.0,Act
 2026-27,7,dee3tx9omsc25eb8,0621l,0.0,Act
 2026-27,7,64eyswtomsc25eb8,0527h,0.0,Act
@@ -627,9 +627,9 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,yr8isikimsc25eb8,05uir,0.0,Act
 2026-27,7,zbsh2iq2msc25eb8,076vc,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,02nf1,0.0,Act
+2026-27,7,wazrfqctmsc25eb8,0621c,0.0,Act
 2026-27,7,zbsh2iq2msc25eb8,05qug,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,051oh,0.0,Act
-2026-27,7,wazrfqctmsc25eb8,0621c,0.0,Act
 2026-27,7,yr8isikimsc25eb8,02nf6,0.0,Act
 2026-27,7,oca9h5l7msc25eb8,04qrr,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,03xmv,0.0,Act
@@ -726,7 +726,6 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,zbsh2iq2msc25eb8,04qsd,0.0,Act
 2026-27,7,dee3tx9omsc25eb8,05uj9,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,06215,0.0,Act
-2026-27,7,wazrfqctmsc25eb8,0622i,0.0,Act
 2026-27,7,64eyswtomsc25eb8,0623a,0.0,Act
 2026-27,7,zbsh2iq2msc25eb8,05uj4,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,0621a,0.0,Act
