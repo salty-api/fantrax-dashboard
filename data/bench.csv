@@ -599,7 +599,8 @@ season,period,team_id,player_id,fpts,status
 2026-27,6,64eyswtomsc25eb8,0623a,0.0,Act
 2026-27,6,u3bnomv3msc25eb8,06cei,0.0,Act
 2026-27,6,oca9h5l7msc25eb8,03lg1,0.0,Act
-2026-27,7,oca9h5l7msc25eb8,05uiq,12.25,Act
+2026-27,7,oca9h5l7msc25eb8,05uiq,32.75,Act
+2026-27,7,oca9h5l7msc25eb8,03e6n,0.75,Act
 2026-27,7,dee3tx9omsc25eb8,04kj6,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,06cch,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,06mjw,0.0,Act
@@ -609,7 +610,6 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,oca9h5l7msc25eb8,05uus,0.0,Act
 2026-27,7,64eyswtomsc25eb8,06v5l,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,05uib,0.0,Act
-2026-27,7,yr8isikimsc25eb8,06cby,0.0,Act
 2026-27,7,7j0egupgmsc25eb8,051ot,0.0,Act
 2026-27,7,dee3tx9omsc25eb8,0621l,0.0,Act
 2026-27,7,64eyswtomsc25eb8,0527h,0.0,Act
@@ -640,7 +640,6 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,dee3tx9omsc25eb8,027oj,0.0,Act
 2026-27,7,zbsh2iq2msc25eb8,076ta,0.0,Act
 2026-27,7,dee3tx9omsc25eb8,05ujc,0.0,Act
-2026-27,7,u3bnomv3msc25eb8,076t9,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,01uyj,0.0,Act
 2026-27,7,wazrfqctmsc25eb8,03lls,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,04ewt,0.0,Act
@@ -656,12 +655,10 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,64eyswtomsc25eb8,076t6,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,06mlk,0.0,Act
 2026-27,7,64eyswtomsc25eb8,04ex6,0.0,Act
-2026-27,7,oca9h5l7msc25eb8,06cc7,0.0,Act
 2026-27,7,zbsh2iq2msc25eb8,049kb,0.0,Act
 2026-27,7,64eyswtomsc25eb8,06v5n,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,02xg9,0.0,Act
 2026-27,7,64eyswtomsc25eb8,05uj3,0.0,Act
-2026-27,7,zbsh2iq2msc25eb8,076sx,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,03r7z,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,051oi,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,03ams,0.0,Act
@@ -672,7 +669,6 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,dee3tx9omsc25eb8,04qrj,0.0,Act
 2026-27,7,64eyswtomsc25eb8,042nq,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,051on,0.0,Act
-2026-27,7,64eyswtomsc25eb8,06v57,0.0,Act
 2026-27,7,oca9h5l7msc25eb8,06227,0.0,Act
 2026-27,7,wazrfqctmsc25eb8,04ewu,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,06cbx,0.0,Act
@@ -684,7 +680,6 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,zdbv2x8ymsc25eb8,04qrl,0.0,Act
 2026-27,7,wazrfqctmsc25eb8,06mk1,0.0,Act
 2026-27,7,dee3tx9omsc25eb8,03ad2,0.0,Act
-2026-27,7,oca9h5l7msc25eb8,03e6n,0.0,Act
 2026-27,7,oca9h5l7msc25eb8,01eo9,0.0,Act
 2026-27,7,yr8isikimsc25eb8,05uif,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,0621k,0.0,Act
@@ -702,7 +697,6 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,zbsh2iq2msc25eb8,076su,0.0,Act
 2026-27,7,e7ctu5b1msc25eb8,076tk,0.0,Act
 2026-27,7,oca9h5l7msc25eb8,051or,0.0,Act
-2026-27,7,zbsh2iq2msc25eb8,0623e,0.0,Act
 2026-27,7,7j0egupgmsc25eb8,051pi,0.0,Act
 2026-27,7,yr8isikimsc25eb8,062dn,0.0,Act
 2026-27,7,wazrfqctmsc25eb8,06v5r,0.0,Act
@@ -715,11 +709,8 @@ season,period,team_id,player_id,fpts,status
 2026-27,7,yr8isikimsc25eb8,051ok,0.0,Act
 2026-27,7,yr8isikimsc25eb8,051pa,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,05ujs,0.0,Act
-2026-27,7,dee3tx9omsc25eb8,02nfz,0.0,Act
-2026-27,7,7j0egupgmsc25eb8,076tc,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,06mjt,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,01eon,0.0,Act
-2026-27,7,zbsh2iq2msc25eb8,06v5f,0.0,Act
 2026-27,7,u3bnomv3msc25eb8,06cac,0.0,Act
 2026-27,7,zdbv2x8ymsc25eb8,06cdn,0.0,Act
 2026-27,7,dee3tx9omsc25eb8,06v5m,0.0,Act
