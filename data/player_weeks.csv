@@ -3111,6 +3111,7 @@ season,period,team_id,player_id,fpts
 2026-27,7,dee3tx9omsc25eb8,001aw,42.0
 2026-27,7,dee3tx9omsc25eb8,0011e,37.25
 2026-27,7,oca9h5l7msc25eb8,01eo9,23.75
+2026-27,7,oca9h5l7msc25eb8,051or,7.0
 2026-27,7,oca9h5l7msc25eb8,05uiq,43.5
 2026-27,7,oca9h5l7msc25eb8,03al2,44.25
 2026-27,7,oca9h5l7msc25eb8,042n1,47.0
@@ -3121,7 +3122,8 @@ season,period,team_id,player_id,fpts
 2026-27,7,e7ctu5b1msc25eb8,03ad3,46.75
 2026-27,7,e7ctu5b1msc25eb8,05qtq,29.25
 2026-27,7,e7ctu5b1msc25eb8,005ki,12.0
-2026-27,7,e7ctu5b1msc25eb8,06v5v,34.75
+2026-27,7,e7ctu5b1msc25eb8,06v5v,36.75
+2026-27,7,e7ctu5b1msc25eb8,03al0,4.25
 2026-27,7,yr8isikimsc25eb8,051op,25.0
 2026-27,7,yr8isikimsc25eb8,06mk3,40.75
 2026-27,7,yr8isikimsc25eb8,04qrp,30.5
@@ -3134,6 +3136,7 @@ season,period,team_id,player_id,fpts
 2026-27,7,64eyswtomsc25eb8,05uiu,47.75
 2026-27,7,64eyswtomsc25eb8,05qt4,16.75
 2026-27,7,64eyswtomsc25eb8,051ox,24.0
+2026-27,7,64eyswtomsc25eb8,04ewk,2.25
 2026-27,7,64eyswtomsc25eb8,06v57,37.5
 2026-27,7,64eyswtomsc25eb8,04ex8,28.0
 2026-27,7,64eyswtomsc25eb8,06mjv,16.75
@@ -3142,7 +3145,7 @@ season,period,team_id,player_id,fpts
 2026-27,7,zdbv2x8ymsc25eb8,051ol,41.0
 2026-27,7,zdbv2x8ymsc25eb8,04qsa,40.0
 2026-27,7,zdbv2x8ymsc25eb8,042nt,16.25
-2026-27,7,zdbv2x8ymsc25eb8,06v5k,32.5
+2026-27,7,zdbv2x8ymsc25eb8,06v5k,32.0
 2026-27,7,zdbv2x8ymsc25eb8,06cdn,24.75
 2026-27,7,zdbv2x8ymsc25eb8,06ca8,22.0
 2026-27,7,zbsh2iq2msc25eb8,05uie,60.5
@@ -3152,12 +3155,16 @@ season,period,team_id,player_id,fpts
 2026-27,7,zbsh2iq2msc25eb8,076te,9.5
 2026-27,7,zbsh2iq2msc25eb8,06v5f,16.25
 2026-27,7,zbsh2iq2msc25eb8,06217,23.75
-2026-27,7,u3bnomv3msc25eb8,05qsq,40.5
+2026-27,7,u3bnomv3msc25eb8,05qsq,44.5
 2026-27,7,u3bnomv3msc25eb8,05qu0,32.75
 2026-27,7,u3bnomv3msc25eb8,076t9,37.25
 2026-27,7,u3bnomv3msc25eb8,051oi,21.5
+2026-27,7,u3bnomv3msc25eb8,0621k,4.75
+2026-27,7,u3bnomv3msc25eb8,06ccf,7.0
+2026-27,7,u3bnomv3msc25eb8,06mmf,2.0
 2026-27,7,wazrfqctmsc25eb8,05uig,31.0
+2026-27,7,wazrfqctmsc25eb8,06mk1,4.0
 2026-27,7,wazrfqctmsc25eb8,04ewn,25.75
-2026-27,7,wazrfqctmsc25eb8,051p4,27.0
+2026-27,7,wazrfqctmsc25eb8,051p4,32.75
 2026-27,7,wazrfqctmsc25eb8,0622i,26.75
 2026-27,7,wazrfqctmsc25eb8,03nwn,16.0
