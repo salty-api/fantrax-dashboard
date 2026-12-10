@@ -644,7 +644,6 @@ function viewRecap(season, wkArg) {
   // strength of remaining schedule (current season, once the schedule is in the data)
   const sched = season === lastSeason && done === latestDone ? (D.sched || []).filter(x => x[0] > done) : [];
   const apPct = {}; Object.values(apNow).forEach(x => apPct[x.o] = x.aw / x.ag);
-  const sos = {}; curRows.forEach(r => { const opps = sched.filter(x => x[1] === r.o || x[2] === r.o).map(x => x[1] === r.o ? x[2] : x[1]); sos[r.o] = opps.length ? {v: opps.reduce((s, o) => s + (apPct[o] || .5), 0) / opps.length, n: opps.length} : null; });
   const showSos = sched.length > 0;
   // season leaders through this week
   const sum = {}; D.pw.filter(x => x[0] === season && x[1] <= wk).forEach(x => { const k = x[3]; sum[k] = sum[k] || {pid: k, pts: 0, wks: 0, gp: 0, o: x[2]}; sum[k].pts += x[4]; sum[k].wks++; sum[k].gp += x[5] || 0; sum[k].o = x[2]; });
@@ -737,9 +736,8 @@ function viewRecap(season, wkArg) {
     {h: 'PF/G', k: r => f1(r.pf / (r.w + r.l + r.t)), v: r => r.pf / (r.w + r.l + r.t), num: 1, hm: 1},
     {h: 'PA', k: r => f0(r.pa), v: r => r.pa, num: 1, hm: 1},
     {h: 'PA/G', k: r => f1(r.pa / (r.w + r.l + r.t)), v: r => r.pa / (r.w + r.l + r.t), num: 1, hm: 1},
-    ...(showSos ? [{h: 'Rem. SOS', k: r => sos[r.o] ? (sos[r.o].v * 100).toFixed(0) + '% <span class="mute">(' + sos[r.o].n + ' g)</span>' : '-', v: r => sos[r.o] ? sos[r.o].v : 0, num: 1}] : []),
     {h: '+/-', k: r => r.mv > 0 ? `<span class="up">▲${r.mv}</span>` : r.mv < 0 ? `<span class="down">▼${-r.mv}</span>` : '<span class="mute">-</span>', v: r => r.mv, num: 1},
-  ], curRows, null, r => N && r.rk === N && N < curRows.length ? 'cut' : '') + `<div class="note">${N ? `Top ${N} make the playoffs (dashed line). ` : ''}<span class="clinch y">y</span> clinched, <span class="clinch e">e</span> eliminated (ties count as undecided).${showSos ? ' Rem. SOS = average all-play win % of remaining opponents; higher is harder.' : ''}</div>` : `<div class="mute" style="padding:14px 4px">Standings post when ${wkLabel(season, wk)} ends.</div>`) + `</div>
+  ], curRows, null, r => N && r.rk === N && N < curRows.length ? 'cut' : '') + `<div class="note">${N ? `Top ${N} make the playoffs (dashed line). ` : ''}<span class="clinch y">y</span> clinched, <span class="clinch e">e</span> eliminated (ties count as undecided).</div>` : `<div class="mute" style="padding:14px 4px">Standings post when ${wkLabel(season, wk)} ends.</div>`) + `</div>
   <div class="section"><div class="section-title">Top 10 performers of the week</div>` +
   T([
     {h: '#', k: x => top.indexOf(x) + 1, v: x => top.indexOf(x), num: 1},
