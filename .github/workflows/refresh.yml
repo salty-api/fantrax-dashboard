@@ -30,12 +30,12 @@ jobs:
       - name: Tools for share cards (Chrome is preinstalled)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick fonts-liberation fonts-noto-color-emoji
 
+      # Rosters/draft (fetch_rosters.py) are intentionally not refreshed: best-ball rosters never change, and the fxea API now requires a key. Rebuild next season.
       # Only the current season (leagues.json "current") is re-fetched. Older seasons are never rewritten.
       - name: Fetch current season
         run: |
           python -I scripts/fetch_history.py --current
           python -I scripts/fetch_players.py
-          python -I scripts/fetch_rosters.py --current
           python -I scripts/fetch_player_stats.py
           python -I scripts/fetch_headshots.py
           python -I scripts/fetch_projections.py
