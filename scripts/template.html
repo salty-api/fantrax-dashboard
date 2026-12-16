@@ -216,6 +216,9 @@ tr.cut td { border-bottom: 2px dashed #f97316; }
 const D = __DATA__;
 const PAL = ['#f97316','#38bdf8','#4ade80','#f472b6','#a78bfa','#facc15','#2dd4bf','#fb7185','#94a3b8','#818cf8','#a3e635','#fb923c'];
 const col = o => PAL[D.owners.indexOf(o) % PAL.length];
+// Primary color from each owner's logo, lightened where needed to read on the dark background (scatter dots)
+const LOGO_COL = {Blackjacks:'#e5e7eb', Buser:'#3b82f6', Conway:'#dc2626', Guckien:'#f97316', Jackson:'#14b8a6', Pierson:'#7aa2c8', Riley:'#ff6c84', Rooney:'#22a55a', Salty:'#facc15', 'T-How':'#a855f7'};
+const logoCol = o => LOGO_COL[o] || col(o);
 const f0 = n => Math.round(n).toLocaleString();
 const f1 = n => (Math.round(n * 10) / 10).toLocaleString(undefined, {minimumFractionDigits: 1});
 const pct = (w, l, t) => { const g = w + l + t; return g ? ((w + t / 2) / g * 100).toFixed(1) + '%' : '-'; };
@@ -817,7 +820,7 @@ function afterRecap() {
   }};
   chart(el, {type: 'scatter', plugins: [diag], data: {datasets: [{
     data: L.map(r => ({x: +(r.ap * 100).toFixed(1), y: +(r.wp * 100).toFixed(1)})),
-    backgroundColor: L.map(r => col(r.o)), pointRadius: 8, pointHoverRadius: 10}]},
+    backgroundColor: L.map(r => logoCol(r.o)), borderColor: '#0f1117', borderWidth: 1.5, pointRadius: 8, pointHoverRadius: 10}]},
     options: {maintainAspectRatio: false, layout: {padding: {right: window.innerWidth < 600 ? 45 : 70}},
       scales: {x: {min: mn, max: mx, title: {display: true, text: 'All-play win % (record vs every team each week)'}, ticks: {callback: v => v + '%'}},
                y: {min: mn, max: mx, title: {display: true, text: 'Actual win %'}, ticks: {callback: v => v + '%'}}},
